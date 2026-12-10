@@ -26,7 +26,7 @@ mongoose
 
 // Una ruta de prueba, para ver que el servidor responde
 app.get("/", (req, res) => {
-  res.json({ mensaje: "API de la mundial 2018 funcionando" });
+  res.json({ mensaje: "API del mundial 2018 funcionando" });
 });
 
 // ─────────────────────────────────────────────
