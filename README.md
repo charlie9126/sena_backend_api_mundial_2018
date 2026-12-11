@@ -101,3 +101,11 @@ Formato de error: `{ "mensaje": "Datos inválidos", "detalle": "..." }`.
 3. `GET http://localhost:3000/api/players/tallest` → MINA Yerry (194).
 4. `POST http://localhost:3000/api/matches` con body JSON → 201 "Partido registrado".
 5. `PUT` y `DELETE` sobre el `_id` devuelto en el paso anterior.
+
+### Colección de Postman
+
+En `postman/API_Mundial_2018.postman_collection.json` están todas las pruebas, organizadas en Equipos, Jugadores y Partidos. Para usarla:
+
+1. En Postman: **Import** → seleccionar el archivo.
+2. Arrancar la API con `npm run dev`.
+3. Ejecutar las peticiones. En PUT y DELETE, reemplazar `:id` por el `_id` que devuelve el POST.

@@ -1,0 +1,385 @@
+{
+  "info": {
+    "name": "API Mundial 2018",
+    "description": "Pruebas de la API RESTful del Mundial 2018 (SENA AA2-EV01). Arrancar la API con `npm run dev` antes de ejecutar. En PUT y DELETE reemplazar :id por el _id devuelto al crear.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Equipos",
+      "item": [
+        {
+          "name": "Listar equipos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/teams",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "teams"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar equipo por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/teams/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "teams",
+                "5"
+              ]
+            },
+            "description": "Colombia"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Jugadores",
+      "item": [
+        {
+          "name": "Jugadores de Japón",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/players?team=Japan",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players"
+              ],
+              "query": [
+                {
+                  "key": "team",
+                  "value": "Japan"
+                }
+              ]
+            },
+            "description": "Tarea 7: 23 jugadores"
+          },
+          "response": []
+        },
+        {
+          "name": "Estatura menor a 170",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/players?maxHeight=170",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players"
+              ],
+              "query": [
+                {
+                  "key": "maxHeight",
+                  "value": "170"
+                }
+              ]
+            },
+            "description": "Tarea 8: 3 jugadores"
+          },
+          "response": []
+        },
+        {
+          "name": "Jugador más alto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/players/tallest",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players",
+                "tallest"
+              ]
+            },
+            "description": "Tarea 10: MINA Yerry"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear jugador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/players",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players"
+              ]
+            },
+            "description": "201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"team\": \"Colombia\",\n  \"playerNumber\": 24,\n  \"position\": \"CF\",\n  \"playerName\": \"DIAZ Carlos\",\n  \"birthDate\": \"1990-05-15\",\n  \"shirtName\": \"C. DIAZ\",\n  \"club\": \"Millonarios FC (COL)\",\n  \"height\": 178,\n  \"weight\": 74\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar club del jugador",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/players/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players",
+                ":id"
+              ]
+            },
+            "description": "200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"club\": \"Independiente Santa Fe (COL)\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar jugador",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/players/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players",
+                ":id"
+              ]
+            },
+            "description": "200 OK; si se repite, 404"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear jugador inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/players",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "players"
+              ]
+            },
+            "description": "Debe responder 400 Datos inválidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"team\": \"Colombia\",\n  \"playerName\": \"PRUEBA\",\n  \"position\": \"XX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Partidos",
+      "item": [
+        {
+          "name": "Listar partidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/matches",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "matches"
+              ]
+            },
+            "description": "Tarea 9"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear partido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/matches",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "matches"
+              ]
+            },
+            "description": "Tarea 4: 201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"team1\": \"Colombia\",\n  \"team2\": \"England\",\n  \"date\": \"2018-08-20T18:00:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar hora del partido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/matches/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "matches",
+                ":id"
+              ]
+            },
+            "description": "200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2018-08-20T19:30:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar partido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/matches/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "matches",
+                ":id"
+              ]
+            },
+            "description": "Tarea 6: 200 OK"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
